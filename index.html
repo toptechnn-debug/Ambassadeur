@@ -1764,7 +1764,7 @@
   }
 
   // ── CONFIG ──────────────────────────────────────────────────
-  const FORMSUBMIT_EMAIL = 'infogaroms@gmail.com';
+  const WEB3FORMS_KEY = '7cf74299-7c0e-47b4-9222-07fc49f56591';
   // ────────────────────────────────────────────────────────────
 
   const STEPS = 4;
@@ -1939,16 +1939,16 @@
     const data = collectData();
 
     try {
-      await fetch(`https://formsubmit.co/ajax/${FORMSUBMIT_EMAIL}`, {
+      await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json'
         },
         body: JSON.stringify({
-          _subject:      '🎯 Nouvelle inscription Ambassadeur — ' + data.nom,
-          _template:     'table',
-          _captcha:      'false',
+          access_key:    WEB3FORMS_KEY,
+          subject:       '🎯 Nouvelle inscription Ambassadeur — ' + data.nom,
+          from_name:     'Garoms-Tech Ambassadeur',
           Date:          data.date,
           Nom:           data.nom,
           Genre:         data.genre,
